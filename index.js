@@ -1,4 +1,5 @@
 require('dotenv').config();
+const fs = require('fs');
 const {
   Client,
   GatewayIntentBits,
@@ -146,8 +147,15 @@ function buildButtons(disabled = false) {
   );
 }
 
+// Temoin de sante : rafraichi tant que le bot est connecte a Discord (lu par Docker)
+function markReady() {
+  if (client.isReady()) fs.writeFileSync('/tmp/ready', '');
+}
+
 client.once('ready', () => {
   console.log(`Bot connecte en tant que ${client.user.tag}`);
+  markReady();
+  setInterval(markReady, 30 * 1000);
 });
 
 client.on('interactionCreate', async (interaction) => {

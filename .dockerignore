@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+.next
+out
+.env*
+.vercel
+*.pem
+*.log
+*.tsbuildinfo
+.DS_Store
+.scratch
+.assets-source
